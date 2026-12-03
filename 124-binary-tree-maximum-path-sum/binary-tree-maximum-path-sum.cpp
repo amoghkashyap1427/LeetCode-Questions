@@ -13,10 +13,13 @@ class Solution {
 public:
     int maxPathDown(TreeNode* root, int& maxi){
         if(root==NULL) return 0;
-        int leftSum = max(0, maxPathDown(root->left, maxi));
-        int rightSum = max(0, maxPathDown(root->right, maxi));
-        maxi=max(maxi, root->val+leftSum+rightSum);
-        return max(leftSum, rightSum) + root->val;
+        int l = maxPathDown(root->left, maxi);
+        if(l<0) l=0;
+        int r = maxPathDown(root->right, maxi);
+        if(r<0) r=0;
+        int x = root->val + l+r;
+        maxi=max(maxi, x);
+        return root->val + max(l,r);
 
     }
     int maxPathSum(TreeNode* root) {
