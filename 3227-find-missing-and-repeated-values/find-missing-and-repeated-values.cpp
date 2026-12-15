@@ -1,17 +1,23 @@
 class Solution {
 public:
     vector<int> findMissingAndRepeatedValues(vector<vector<int>>& grid) {
-        unordered_map<int, int>mp;
-        for(auto it:grid){
-            for(int i : it){
-                mp[i]++;
+        long long sum = 0, sqrSum = 0;
+        long long n = grid.size();
+        long long total = n * n;
+
+        for (int row = 0; row < n; ++row) {
+            for (int col = 0; col < n; ++col) {
+                sum += grid[row][col];
+                sqrSum +=
+                    static_cast<long long>(grid[row][col]) * grid[row][col];
             }
         }
-        int x, y;
-        for(int i=1; i<=grid[0].size()*grid[0].size(); i++){
-            if(mp[i]==0) x = i;
-            if(mp[i]==2) y= i;
-        }
-        return {y,x};
+        long long sumDiff = sum - total * (total + 1) / 2;
+        long long sqrDiff = sqrSum - total * (total + 1) * (2 * total + 1) / 6;
+
+        int repeat = (sqrDiff / sumDiff + sumDiff) / 2;
+        int missing = (sqrDiff / sumDiff - sumDiff) / 2;
+
+        return {repeat, missing};
     }
 };
