@@ -13,14 +13,12 @@ public:
                 if(st.empty()){
                     return false;
                 }
-
                 if(ch!=mp[st.top()]){
                     return false;
                 }
                 st.pop();
             }
         }
-
         return st.empty();
     }
 };
